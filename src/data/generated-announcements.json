@@ -1,5 +1,13 @@
 [
   {
+    "id": "lecture-lec_et-2026-12-01",
+    "type": "lecture",
+    "title": "《电子技术》讲义新上架",
+    "body": "Electronic Technology · 42 页",
+    "publishedAt": "2026-12-01",
+    "href": "/lecture/lec_et/"
+  },
+  {
     "id": "lecture-lec_cdg-2026-10-21",
     "type": "lecture",
     "title": "《古典微分几何》讲义新上架",

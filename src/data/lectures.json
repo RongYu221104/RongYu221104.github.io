@@ -272,6 +272,21 @@
   {
     "subject": "physics",
     "kind": "Lec",
+    "fileName": "Lec_ET.pdf",
+    "titleZh": "电子技术",
+    "titleEn": "Electronic Technology",
+    "pages": 42,
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-11-29",
+    "course": {
+      "code": "ET",
+      "titleZh": "电子技术",
+      "titleEn": "Electronic Technology"
+    }
+  },
+  {
+    "subject": "physics",
+    "kind": "Lec",
     "fileName": "Lec_AP.pdf",
     "titleZh": "原子物理学",
     "titleEn": "Atomic Physics",
