@@ -30,6 +30,7 @@ SUPPORTED_STEMS = {
     "Aux_LGLA", "Aux_LGLA_Rig", "Aux_ROT", "Aux_R3D",
     "Aux_AM1", "Aux_AM2", "Aux_AM3", "Aux_AA_FG", "Aux_GRT",
 }
+ILLUSTRATED_COVERS = {"Lec_ET"}
 
 
 def font(size: int) -> ImageFont.FreeTypeFont:
@@ -855,6 +856,12 @@ def generate(lecture: dict[str, object]) -> None:
     subject = str(lecture["subject"])
     background, ink, accent, brass = PALETTES[subject]
     stem = Path(str(lecture["fileName"])).stem
+    if stem in ILLUSTRATED_COVERS:
+        with Image.open(OUTPUT / f"{stem}.png") as cover:
+            if cover.size != (WIDTH, HEIGHT):
+                raise ValueError(f"Unexpected cover dimensions for {stem}: {cover.size}")
+            cover.verify()
+        return
     image = Image.new("RGB", (WIDTH, HEIGHT), background)
     draw = ImageDraw.Draw(image)
 
@@ -891,8 +898,9 @@ def generate(lecture: dict[str, object]) -> None:
 def main() -> None:
     lectures = json.loads(DATA.read_text(encoding="utf-8"))
     stems = {Path(str(lecture["fileName"])).stem for lecture in lectures}
-    missing = stems - SUPPORTED_STEMS
-    obsolete = SUPPORTED_STEMS - stems
+    registered = SUPPORTED_STEMS | ILLUSTRATED_COVERS
+    missing = stems - registered
+    obsolete = registered - stems
     if missing or obsolete:
         raise ValueError(f"Cover motif registry mismatch. Missing: {sorted(missing)}; obsolete: {sorted(obsolete)}")
     for lecture in lectures:
